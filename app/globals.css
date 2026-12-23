@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-ink-50 text-ink-800 antialiased;
+}
+
+/* 细一点的滚动条 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #d5dae3;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #b9c0cc;
+}
+
+/* Typography 插件默认会给行内代码加反引号，中文排版下很难看，去掉 */
+.prose code::before,
+.prose code::after {
+  content: "";
+}
+.prose :where(code):not(:where(pre code)) {
+  @apply rounded bg-ink-100 px-1 py-0.5 text-[0.85em] font-normal text-ink-700;
+}
+
+textarea {
+  tab-size: 2;
+}

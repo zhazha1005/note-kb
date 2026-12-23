@@ -1,0 +1,21 @@
+# 依赖与构建产物
+node_modules/
+.next/
+out/
+build/
+dist/
+
+# 环境变量（密钥抽屉，绝不进仓库）
+.env
+.env.local
+.env.*.local
+
+# 日志与系统文件
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+next-env.d.ts
+.vercel
