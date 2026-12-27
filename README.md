@@ -89,7 +89,7 @@ Supabase 后台 → **SQL Editor** → New query → 粘贴 `supabase/schema.sql
 ## 当前上线状态
 
 - 生产地址：https://note-kb-phi.vercel.app
-- 自定义域名：notes.zhumengke.us.ci（Vercel 侧已添加，待域名商补 CNAME）
+- 自定义域名：https://notes.zhumengke.us.ci （已在 DNSHE 加 CNAME `notes → 76de13a4daa335f6.vercel-dns-017.com`，Vercel 显示 Valid Configuration，证书已签发，实测 200）
 - 数据库：Supabase 项目 `note-kb`，表 `public.notes`（RLS 4 条策略）
 - AI 摘要：需要在 Vercel 配 `DEEPSEEK_API_KEY`（或 `ARK_API_KEY`）后 Redeploy，未配置时接口返回 `configured:false`，界面按钮会提示未配置，其余功能不受影响
 
