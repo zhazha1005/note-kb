@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Dashboard from "@/components/Dashboard";
 import MarkdownPreview from "@/components/MarkdownPreview";
 import TagEditor from "@/components/TagEditor";
 import { createNote, deleteNote, fetchNotes, togglePin, updateNote } from "@/lib/notes";
@@ -255,6 +256,12 @@ export default function HomePage() {
     setDirty(true);
   };
 
+  const backToDesk = () => {
+    if (dirty && !window.confirm("当前笔记还没保存，回工作台会丢掉改动，继续吗？")) return;
+    setDraft(null);
+    setDirty(false);
+  };
+
   const activeNote = draft?.id != null ? notes.find((n) => n.id === draft.id) : undefined;
 
   return (
@@ -417,10 +424,25 @@ export default function HomePage() {
       {/* 主区域 */}
       <main className="flex min-w-0 flex-1 flex-col bg-white">
         <header className="flex items-center gap-3 border-b border-ink-200/70 px-6 py-2.5">
-          <span className="text-[11px] font-medium text-ink-400">
-            {draft ? (draft.id == null ? "新笔记（未保存）" : `笔记 #${draft.id}`) : "工作台"}
-          </span>
-          <span className="h-3 w-px bg-ink-200" />
+          {draft ? (
+            <button
+              type="button"
+              onClick={backToDesk}
+              className="flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium text-ink-500 transition hover:bg-ink-100 hover:text-ink-800"
+            >
+              ← 工作台
+            </button>
+          ) : (
+            <span className="text-[11px] font-medium text-ink-400">工作台</span>
+          )}
+          {draft && (
+            <>
+              <span className="h-3 w-px bg-ink-200" />
+              <span className="text-[11px] font-medium text-ink-400">
+                {draft.id == null ? "新笔记（未保存）" : `笔记 #${draft.id}`}
+              </span>
+            </>
+          )}
           <span className="text-[11px] text-ink-400">
             {notes.length} 篇 · {allTags.length} 个标签
           </span>
@@ -472,24 +494,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_xxxxxxxx`}
             </div>
           </div>
         ) : !draft ? (
-          <div className="grid flex-1 place-items-center p-8 text-center">
-            <div>
-              <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-indigo-50 to-violet-100 text-3xl">
-                📝
-              </div>
-              <h2 className="mt-4 text-lg font-semibold text-ink-800">今天想记点什么？</h2>
-              <p className="mt-1.5 text-sm text-ink-400">
-                左侧选一篇笔记继续读，或者新建一篇从头写。
-              </p>
-              <button
-                type="button"
-                onClick={startNew}
-                className="mt-5 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700"
-              >
-                写第一篇笔记
-              </button>
-            </div>
-          </div>
+          <Dashboard notes={notes} onNew={startNew} onOpen={selectNote} />
         ) : (
           <div className="flex min-h-0 flex-1 flex-col">
             <div className="border-b border-ink-200/70 px-6 pb-3 pt-4">
