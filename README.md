@@ -84,7 +84,14 @@ Supabase 后台 → **SQL Editor** → New query → 粘贴 `supabase/schema.sql
 4. Deployments → 最新一条 → ⋯ → **Redeploy**（不加变量就部署，线上一定报错）
 5. 拿到 `xxx.vercel.app` 就能用了
 
-绑定自己的域名：Settings → Domains → 输入 `notes.你的域名.com` → 去域名商加一条 **CNAME** 指向 `cname.vercel-dns.com`；如果 Vercel 要求验证归属，再按提示加一条 **_vercel** 开头的 **TXT** 记录，等 DNS 生效即可。
+绑定自己的域名：Settings → Domains → 输入 `notes.你的域名.com` → 去域名商加一条 **CNAME**，值以 Vercel 页面上显示的为准（本项目实测为 `76de13a4daa335f6.vercel-dns-017.com`，不要照抄旧文档里的 `cname.vercel-dns.com`）；如果 Vercel 要求验证归属，再按提示加一条 **_vercel** 开头的 **TXT** 记录，等 DNS 生效即可。
+
+## 当前上线状态
+
+- 生产地址：https://note-kb-phi.vercel.app
+- 自定义域名：notes.zhumengke.us.ci（Vercel 侧已添加，待域名商补 CNAME）
+- 数据库：Supabase 项目 `note-kb`，表 `public.notes`（RLS 4 条策略）
+- AI 摘要：需要在 Vercel 配 `DEEPSEEK_API_KEY`（或 `ARK_API_KEY`）后 Redeploy，未配置时接口返回 `configured:false`，界面按钮会提示未配置，其余功能不受影响
 
 ## 出故障了怎么查（五步法）
 
